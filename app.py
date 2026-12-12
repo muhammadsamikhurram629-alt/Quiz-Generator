@@ -70,13 +70,11 @@ def generate_quiz(api_key, topic, count, difficulty):
 st.set_page_config(page_title="AI Quiz Generator", page_icon="📝")
 st.title("📝 AI Quiz Generator")
 
-api_key = os.getenv("GROQ_API_KEY")
+api_key = st.secrets.get("GROQ_API_KEY","")
 
 with st.sidebar:
     st.header("Settings")
-    if not api_key:
-        api_key = st.text_input("Groq API key", type="password")
-        st.caption("Get a free key at https://console.groq.com/keys")
+
     difficulty = st.selectbox("Difficulty", ["Easy", "Medium", "Hard"], index=1)
     count = st.slider("Number of questions", 3, 10, 5)
 
