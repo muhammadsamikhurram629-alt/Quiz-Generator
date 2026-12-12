@@ -7,7 +7,7 @@ from groq import APIError, AuthenticationError, Groq, RateLimitError
 
 load_dotenv()
 
-MODEL = "openai/gpt-oss-20b"  # available on Groq's free plan
+MODEL = "openai/gpt-oss-120b"  # available on Groq's free plan
 
 QUIZ_SCHEMA = {
     "type": "object",
